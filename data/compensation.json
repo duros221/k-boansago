@@ -1,0 +1,324 @@
+[
+  {
+    "id": "hitai",
+    "name": "하이타이",
+    "status": "open",
+    "badge": "신청 가능",
+    "benefit": "5,000원 할인쿠폰 4매(총 2만 원). 탈퇴 회원도 대상",
+    "how": "보상 페이지에서 휴대전화 번호를 인증하면 바로 발급돼요. 회원은 로그인한 계정, 비회원·탈퇴 회원은 인증한 번호로 받아요. 문의 1668-4522",
+    "deadlineText": "2027년 4월 23일까지 신청 (쿠폰 사용은 2027년 5월 31일까지)",
+    "deadline": "2027-04-23",
+    "links": [
+      {
+        "kind": "primary",
+        "href": "https://reward.hitai.co.kr/reward-coupon",
+        "label": "신청하기",
+        "claim": true
+      }
+    ],
+    "nolink": null,
+    "note": "공식 보상 페이지가 있어요."
+  },
+  {
+    "id": "lalasweet",
+    "name": "라라스윗",
+    "status": "open",
+    "badge": "신청 가능(미지급자)",
+    "benefit": "공식몰 적립금 1만 원(사용 기한 없음)",
+    "how": "회원 계정 등은 12월 14일 자동 지급이 끝났어요. 비회원·안심번호·선물 수령 등으로 못 받은 대상자는 공식 채팅에 주문번호와 라라스윗 아이디를 남기면 확인 후 영업일 3일 안에 지급돼요.",
+    "deadlineText": "2027년 1월 10일까지 채팅 신청",
+    "deadline": "2027-01-10",
+    "links": [
+      {
+        "kind": "primary",
+        "href": "https://o3ox6.channel.io/",
+        "label": "신청하기(공식 채팅)",
+        "claim": true
+      },
+      {
+        "kind": "ghost",
+        "href": "https://lalasweet.kr/article/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/1/716576/",
+        "label": "공식 공지 보기",
+        "claim": false
+      }
+    ],
+    "nolink": null,
+    "note": "공지 페이지는 자동 접속 확인 화면이 먼저 뜰 수 있어요."
+  },
+  {
+    "id": "kepco",
+    "name": "한국전력",
+    "status": "open",
+    "badge": "등록 가능",
+    "benefit": "지키미케어십 1년 이용권(신용조회·본인인증 차단, 금융사기 최대 1,000만 원 보상)",
+    "how": "한전이 연락처(알림톡·문자·이메일)로 보낸 등록번호를 나이스지키미에 로그인해서 등록해요. 나이스지키미 첫 화면의 '이용권 등록', 또는 나의지키미 > 서비스이용정보 > 이용권/할인쿠폰 관리에서 등록해요.",
+    "deadlineText": "2027년 12월 31일까지 등록 (등록일부터 1년 이용)",
+    "deadline": "2027-12-31",
+    "links": [
+      {
+        "kind": "primary",
+        "href": "https://www.credit.co.kr/",
+        "label": "등록하기(나이스지키미)",
+        "claim": true
+      },
+      {
+        "kind": "ghost",
+        "href": "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2823",
+        "label": "한전 유출 안내 공지",
+        "claim": false
+      }
+    ],
+    "nolink": null,
+    "note": "이용권 등록 화면은 로그인해야 열려서, 나이스지키미 첫 화면으로 연결했어요."
+  },
+  {
+    "id": "oksavings",
+    "name": "OK저축은행",
+    "status": "open",
+    "badge": "등록 가능",
+    "benefit": "지키미케어십 1년 이용권(본인 포함 가족 최대 5명, 금융사기 최대 1,000만 원 보상)",
+    "how": "받은 이용권 등록번호를 나이스지키미에 로그인해서 등록해요. 등록 방법은 한국전력과 같아요.",
+    "deadlineText": "2027년 12월 31일까지 등록 (등록일부터 1년 이용)",
+    "deadline": "2027-12-31",
+    "links": [
+      {
+        "kind": "primary",
+        "href": "https://www.credit.co.kr/",
+        "label": "등록하기(나이스지키미)",
+        "claim": true
+      }
+    ],
+    "nolink": null,
+    "note": "OK저축은행의 보상 공지 주소는 따로 확인하지 못했어요."
+  },
+  {
+    "id": "nicevan",
+    "name": "나이스정보통신",
+    "status": "open",
+    "badge": "문의 후 신청",
+    "benefit": "피싱·해킹 금융사기 보상보험 1년 가입 비용 지원(희망자)",
+    "how": "온라인 신청 페이지는 없어요. 전용 상담센터 02-6021-9300 또는 privacy@nicevan.co.kr 로 신청 방법을 문의해 가입해요.",
+    "deadlineText": "기한 안내 없음",
+    "deadline": null,
+    "links": [
+      {
+        "kind": "ghost",
+        "href": "https://www.nicevan.co.kr/about/notice?content=NORMAL&id=501",
+        "label": "공식 공지 보기",
+        "claim": false
+      }
+    ],
+    "nolink": "온라인 신청 페이지 없음 · 전화·이메일 신청",
+    "note": "전화·이메일로만 신청해요."
+  },
+  {
+    "id": "shinhan",
+    "name": "신한은행",
+    "status": "auto",
+    "badge": "은행이 일괄 가입",
+    "benefit": "금융안심보험(최대 1,000만 원, 보장 2027년 9월 28일까지), 수수료 면제·우대(2027년 11월 8일까지)",
+    "how": "신청할 필요 없이 은행이 보험에 가입시키고 수수료 우대를 적용해요. 보험금 청구는 신한 슈퍼SOL 앱, 고객상담센터, 영업점에서 해요. 온라인 신청 페이지는 없어요.",
+    "deadlineText": "보험 보장 2027년 9월 28일까지 · 수수료 우대 2027년 11월 8일까지",
+    "deadline": "2027-11-08",
+    "links": [
+      {
+        "kind": "ghost",
+        "href": "https://www.shinhan.com/hpe/index.jsp",
+        "label": "신한은행 홈페이지(고객정보 유출 조회)",
+        "claim": false
+      }
+    ],
+    "nolink": "온라인 신청 없음 · 회사가 자동 처리",
+    "note": "홈페이지 아래쪽 '고객정보 유출 조회'에서 유출 여부를 볼 수 있어요."
+  },
+  {
+    "id": "samsungsec",
+    "name": "삼성증권",
+    "status": "auto",
+    "badge": "지급 진행 중",
+    "benefit": "1인당 지원금 3만 원, 보이스피싱 보상보험 1년(최대 1,000만 원), 2027년 1월 국내주식 온라인 수수료 면제",
+    "how": "지원금은 12월 말까지 지급 예정이고, 보험은 신청 없이 회사가 일괄 가입해요. 온라인 신청 페이지는 없어요.",
+    "deadlineText": "지원금 12월 말 지급 예정",
+    "deadline": "2026-12-31",
+    "links": [],
+    "nolink": "온라인 신청 없음 · 회사가 자동 처리",
+    "note": "삼성증권 홈페이지는 12월 21일부터 매일 18시~다음 날 7시 30분, 그리고 12월 28~31일 운영을 멈춰서 공지 링크를 넣지 않았어요."
+  },
+  {
+    "id": "gangnamunni-sep",
+    "name": "강남언니(9월 사고)",
+    "status": "unknown",
+    "badge": "앱에서 신청",
+    "benefit": "국내 유출 고객 1인당 포인트 5만 원, 금융사기 보상보험 1년(최대 1,000만 원)",
+    "how": "9월 10일부터 강남언니 앱 안의 보상신청 링크로 신청해요. 온라인 신청 페이지는 따로 없어요. 탈퇴한 고객은 재가입 후 조회하거나 고객센터에 문의하면 포인트를 받을 수 있다고 안내했어요.",
+    "deadlineText": "기한 안내 없음",
+    "deadline": null,
+    "links": [
+      {
+        "kind": "ghost",
+        "href": "https://unni.app/discovery/site/second-statement-260908",
+        "label": "공식 보상안 안내",
+        "claim": false
+      },
+      {
+        "kind": "ghost",
+        "href": "https://gangnamunni.channel.io/",
+        "label": "고객센터(채팅)",
+        "claim": false
+      }
+    ],
+    "nolink": "온라인 신청 페이지 없음 · 앱에서 신청",
+    "note": "앱 전용 신청이에요."
+  },
+  {
+    "id": "local-currency",
+    "name": "대전시·김제시 지역화폐",
+    "status": "unknown",
+    "badge": "개별 안내",
+    "benefit": "금융사기 보상보험 1년 보험료 지원",
+    "how": "개별 안내를 받은 대상자 중 희망자에게 지원해요. 온라인 신청 링크는 확인되지 않았어요.",
+    "deadlineText": "기한 안내 없음",
+    "deadline": null,
+    "links": [],
+    "nolink": "온라인 신청 링크 확인 안 됨",
+    "note": null
+  },
+  {
+    "id": "pfct-mouda",
+    "name": "PFCT · 모우다",
+    "status": "unknown",
+    "badge": "지급 방식 안내 없음",
+    "benefit": "PFCT 1인당 현금 최대 2만 원, 모우다 3,000포인트 쿠폰",
+    "how": "PFCT는 11월 안에 지급할 계획이라고 했어요. 온라인 신청 링크는 확인되지 않았어요.",
+    "deadlineText": "PFCT 11월 중 지급 계획",
+    "deadline": null,
+    "links": [],
+    "nolink": "온라인 신청 링크 확인 안 됨",
+    "note": null
+  },
+  {
+    "id": "jejuair",
+    "name": "제주항공",
+    "status": "unknown",
+    "badge": "개별 안내",
+    "benefit": "1인당 보상금 10만 원, 필요하면 여권 재발급 비용 부담",
+    "how": "대상 고객에게 개별 안내해요. 온라인 신청 링크는 확인되지 않았어요.",
+    "deadlineText": "기한 안내 없음",
+    "deadline": null,
+    "links": [],
+    "nolink": "온라인 신청 링크 확인 안 됨",
+    "note": null
+  },
+  {
+    "id": "hana",
+    "name": "하나은행",
+    "status": "unknown",
+    "badge": "은행이 적용",
+    "benefit": "2027년 말까지 최고 고객우대등급, 수수료 면제, 금융명의보호서비스 최대 1년 무료",
+    "how": "온라인 신청 링크는 확인되지 않았어요. 문의는 고객센터 1599-1111.",
+    "deadlineText": "등급 혜택 2027년 말까지(보도 기준)",
+    "deadline": "2027-12-31",
+    "links": [
+      {
+        "kind": "ghost",
+        "href": "https://m.kebhana.com/cont/news/news01/1529105_127351.jsp",
+        "label": "하나은행 유출 안내문",
+        "claim": false
+      }
+    ],
+    "nolink": "온라인 신청 링크 확인 안 됨",
+    "note": "안내문은 10월 3일 유출 사실 안내이고, 보상 신청 페이지는 아니에요."
+  },
+  {
+    "id": "pknu",
+    "name": "국립부경대학교",
+    "status": "unknown",
+    "badge": "안내 없음",
+    "benefit": "수협은행이 금융범죄 피해 보상보험, VIP 등급, 환율 우대 제공",
+    "how": "온라인 신청 링크는 확인되지 않았어요.",
+    "deadlineText": "기한 안내 없음",
+    "deadline": null,
+    "links": [],
+    "nolink": "온라인 신청 링크 확인 안 됨",
+    "note": null
+  },
+  {
+    "id": "gmarket",
+    "name": "G마켓",
+    "status": "done",
+    "badge": "지급 완료",
+    "benefit": "스마일캐시 1만 원, e쿠폰 무단 사용 피해는 전액 보상",
+    "how": "G마켓이 11월 1일 대상 고객에게 보상을 마쳤다고 밝혔어요. 따로 신청하는 절차는 없었어요.",
+    "deadlineText": "해당 없음(지급 완료)",
+    "deadline": null,
+    "links": [
+      {
+        "kind": "ghost",
+        "href": "https://mhelp.gmarket.co.kr/Tcs/Notice/NoticeDetail?noticeNo=351396",
+        "label": "공식 안내 보기",
+        "claim": false
+      }
+    ],
+    "nolink": "온라인 신청 없음 · 지급 완료",
+    "note": "유출 여부는 G마켓 로그인 후 '나의 G마켓 > 유출여부 조회'에서 확인할 수 있어요."
+  },
+  {
+    "id": "daishin",
+    "name": "대신증권",
+    "status": "done",
+    "badge": "자동 지급",
+    "benefit": "1인당 현금 1만 원, 보이스피싱·스미싱 보험 1년 일괄 가입, 12월 수수료 면제",
+    "how": "현금은 12월 1일 지급 예정이었고, 보험은 신청 없이 일괄 가입했어요. 온라인 신청 페이지는 없어요.",
+    "deadlineText": "현금 12월 1일 지급",
+    "deadline": null,
+    "links": [],
+    "nolink": "온라인 신청 없음 · 지급 완료",
+    "note": "대신증권 누리집은 해외 접속에서 안내 화면만 보여 공지 링크를 넣지 않았어요."
+  },
+  {
+    "id": "ddareungi",
+    "name": "따릉이(서울시설공단)",
+    "status": "closed",
+    "badge": "마감",
+    "benefit": "보상 이용권(1시간 30일권 또는 2시간 15일권 중 택1)",
+    "how": "따릉이 앱 내정보 > 개인정보 유출 보상 쿠폰 선택에서 골랐어요.",
+    "deadlineText": "2026년 11월 27일 선택 마감",
+    "deadline": "2026-11-27",
+    "links": [
+      {
+        "kind": "ghost",
+        "href": "https://www.sisul.or.kr/open_content/main/bbs/bbsMsgDetail.do?bcd=notice&msg_seq=8836",
+        "label": "공식 안내 보기",
+        "claim": false
+      },
+      {
+        "kind": "ghost",
+        "href": "https://www.bikeseoul.com/",
+        "label": "따릉이 누리집(유출 여부 확인)",
+        "claim": false
+      }
+    ],
+    "nolink": "신청 마감",
+    "note": null
+  },
+  {
+    "id": "tving",
+    "name": "티빙(6월 공개 사고)",
+    "status": "closed",
+    "badge": "마감",
+    "benefit": "해킹·피싱 안심보험 1년(최대 300만 원), 프리미엄 시청 기능, 포인트 등",
+    "how": "홈페이지·앱의 MY 메뉴 > 보상 신청에서 로그인 후 신청했어요.",
+    "deadlineText": "2026년 10월 30일 신청 마감(연장 후)",
+    "deadline": "2026-10-30",
+    "links": [
+      {
+        "kind": "ghost",
+        "href": "https://www.tving.com/help/notice/144718",
+        "label": "공식 보상 안내 보기",
+        "claim": false
+      }
+    ],
+    "nolink": "신청 마감",
+    "note": null
+  }
+]
