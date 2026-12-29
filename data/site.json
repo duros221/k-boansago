@@ -1,0 +1,370 @@
+{
+  "title": "보안사고 알리미",
+  "subtitle": "최근 늘어나는 보안 사고, 대응 방법과 보상안은?",
+  "brand": "보안사고 알리미 · 국내 사이버 사고",
+  "canonical": "https://k-boansago.ovione.io/",
+  "periodStart": "2026-06-28",
+  "lastUpdated": "2026-12-29T12:00:00+09:00",
+  "intro": "2026년 하반기 국내 해킹·개인정보 유출 사고는 7월 5건에서 12월 209건으로 증가했습니다. 클라우드·위탁사·보안 솔루션을 거친 공급망 사고가 잇따랐고, 피해 규모가 수백만 명에 이르는 사고도 여러 건 나왔습니다. 주요 사고 {incidentCount}건의 원인과 후속조치, 보상 프로그램과 신청 링크를 정리해봤습니다.",
+  "kpis": [
+    {
+      "value": "403",
+      "unit": "건",
+      "hot": true,
+      "label": "6개월 동안 기록된 국내 해킹·침해·유출 (12월 28일 기준 PAGES News 집계, 확인 전 의심 건 포함)",
+      "source": "PAGES News",
+      "fixed": true
+    },
+    {
+      "value": "209",
+      "unit": "건",
+      "hot": true,
+      "label": "12월 한 달 건수, 7월 5건의 약 42배",
+      "source": "PAGES News",
+      "fixed": true
+    },
+    {
+      "value": "1,508",
+      "unit": "건",
+      "hot": false,
+      "label": "올해 1~11월 개인정보위 유출 신고, 지난해 전체 447건의 3배 이상",
+      "source": "개인정보보호위원회",
+      "fixed": true
+    },
+    {
+      "value": "5,489",
+      "unit": "억 원",
+      "hot": false,
+      "label": "올해 1~11월 해킹 유출 제재 과징금(89건). 약 4,235억 원은 지난해 말 쿠팡 사고분",
+      "source": "국민일보",
+      "fixed": true
+    }
+  ],
+  "monthlyTrend": {
+    "title": "월별 국내 보안사고 건수",
+    "subtitle": "10월부터 가파르게 늘어 12월에 209건을 기록했어요. 단위: 건 · 출처: PAGES News 월별 사고 기록(12월 28일 기준)",
+    "source": "PAGES News",
+    "fixed": true,
+    "note": "외부 집계 수치입니다. 사고 표를 추가해도 이 막대는 자동으로 늘리지 않습니다.",
+    "points": [
+      {
+        "month": "2026-07",
+        "label": "7월",
+        "count": 5
+      },
+      {
+        "month": "2026-08",
+        "label": "8월",
+        "count": 14
+      },
+      {
+        "month": "2026-09",
+        "label": "9월",
+        "count": 15
+      },
+      {
+        "month": "2026-10",
+        "label": "10월",
+        "count": 45
+      },
+      {
+        "month": "2026-11",
+        "label": "11월",
+        "count": 115
+      },
+      {
+        "month": "2026-12",
+        "label": "12월",
+        "count": 209,
+        "highlight": true
+      }
+    ]
+  },
+  "privacyReports": {
+    "title": "개인정보 유출 신고, 지난해와 비교",
+    "subtitle": "개인정보보호위원회 신고 건수 (올해는 1~11월)",
+    "source": "개인정보보호위원회",
+    "fixed": true,
+    "lastYearLabel": "지난해(2025) 전체",
+    "lastYearCount": 447,
+    "thisYearLabel": "올해 1~11월",
+    "thisYearCount": 1508,
+    "ratioText": "약 3.4배",
+    "caption": "올해 11개월 신고가 지난해 1년치의 3배가 넘어요."
+  },
+  "typeChartNote": "12월 28일까지 PAGES News에 기록된 403건 가운데 규모가 크거나 영향이 넓었던 71건에, 12월 29일 뉴시스 종합 보도를 바탕으로 KT클라우드와 카카오클라우드 2건을 더했어요. 표에 기록된 유형대로 나눴어요.",
+  "tableIntro": "12월 28일까지 PAGES News에 기록된 403건 가운데 규모가 크거나 영향이 넓었던 71건에 12월 29일 뉴시스 종합 보도로 KT클라우드·카카오클라우드 2건을 더해 모두 {incidentCount}건이에요. 기간·유형으로 거르고, 정렬하고, 검색할 수 있어요. 보상안을 발표한 곳은 {compAnnounced}건이에요.",
+  "scaleNote": "회사·기관 발표나 보도 기준이에요. 명·건·계정 단위가 섞여 있어 단순 비교에는 한계가 있어요.",
+  "supplyIntro": "주요 사고 {incidentCount}건 가운데 위탁·공급망 유형은 {supplyCount}건이에요. 화살표는 침해가 번진 방향이에요.",
+  "supplyChains": [
+    {
+      "provider": "NHN클라우드",
+      "providerNote": "GPU 드라이버 취약점",
+      "customers": [
+        {
+          "name": "NHN페이코",
+          "scale": "개인회원 약 570만 명"
+        },
+        {
+          "name": "기아(기아샵)",
+          "scale": "약 90만 명(보도)"
+        }
+      ]
+    },
+    {
+      "provider": "LG CNS",
+      "providerNote": "인사시스템 위탁 운영",
+      "customers": [
+        {
+          "name": "투썸플레이스",
+          "scale": "인원 미공개(임직원)"
+        }
+      ]
+    },
+    {
+      "provider": "보안 솔루션 업체",
+      "providerNote": "접근 키 탈취",
+      "customers": [
+        {
+          "name": "토스",
+          "scale": "보도 4,507명(임직원)"
+        }
+      ]
+    }
+  ],
+  "supplyOthers": [
+    {
+      "name": "맑은소프트",
+      "detail": "위탁 교육사이트 20여 곳 · 약 237만 건",
+      "mobile": "맑은소프트 · 위탁 교육사이트 20여 곳 · 약 237만 건"
+    },
+    {
+      "name": "메타엠",
+      "detail": "상담 위탁사 · 고객사 약 150곳 영향 우려",
+      "mobile": "메타엠 · 상담 위탁사 · 고객사 약 150곳 영향 우려"
+    },
+    {
+      "name": "네이버클라우드",
+      "detail": "일부 공공기관 관리자 계정 정보 유출",
+      "mobile": "네이버클라우드 · 일부 공공기관 고객사의 관리자 계정 이메일·전화번호 유출"
+    },
+    {
+      "name": "수협은행 시스템",
+      "detail": "국립부경대 등록금 · 5,108명",
+      "mobile": "수협은행 시스템 · 국립부경대 등록금 · 5,108명"
+    },
+    {
+      "name": "BGF리테일",
+      "detail": "외부 운영 점포관리 앱 · 48,469명",
+      "mobile": "BGF리테일 · 외부 운영 점포관리 앱 · 48,469명"
+    },
+    {
+      "name": "KT클라우드",
+      "detail": "비즈오피스 이메일 약 7.7만 건 무단 조회",
+      "mobile": "KT클라우드 · 비즈오피스 이메일 약 7.7만 건 무단 조회"
+    },
+    {
+      "name": "카카오클라우드",
+      "detail": "이메일·사용자명·비밀번호 등 유출",
+      "mobile": "카카오클라우드 · 이메일·사용자명·비밀번호 등 유출"
+    }
+  ],
+  "supplyCallouts": [
+    {
+      "html": "<b>정부, 12월 29일 주요 클라우드 기업 보안책임자 긴급 소집.</b> 과학기술정보통신부는 12월 29일 오후 3시(한국시간) KISA, KT클라우드, 네이버클라우드, NHN클라우드, 더존비즈온, 엘리스그룹 등의 정보보호최고책임자(CISO)와 간담회를 열었어요. KISA는 클라우드 사업자 보안점검 계획안을 설명했고, 정부는 침해사고를 겪은 기업과 따로 면담해 재발 방지책을 살폈어요. 연말연시를 맞아 각 기업의 자체 보안 점검을 강화해 달라고 당부했어요. <a href=\"https://v.daum.net/v/20261229150129755\" target=\"_blank\" rel=\"noopener noreferrer\" data-news=\"정부 클라우드 기업 보안책임자 긴급 간담회\">뉴시스 ↗</a>"
+    },
+    {
+      "html": "<b>참고: LG CNS 클라우드PC 침해 의심.</b> LG CNS는 12월 6일 일부 LG 계열사가 쓰는 업무용 클라우드PC 관리 서버에서 침해 의심 정황을 확인하고 임직원 접속을 잠시 막았어요. <a href=\"https://v.daum.net/v/20261229150129755\" target=\"_blank\" rel=\"noopener noreferrer\" data-news=\"LG CNS 클라우드PC 침해 의심\">뉴시스 ↗</a>"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-10-30",
+      "name": "티빙",
+      "what": "신청 마감",
+      "kind": "closed",
+      "statusLabel": "마감"
+    },
+    {
+      "date": "2026-11-01",
+      "name": "G마켓",
+      "what": "보상 지급 완료",
+      "kind": "done",
+      "statusLabel": "지급 완료"
+    },
+    {
+      "date": "2026-11-27",
+      "name": "따릉이",
+      "what": "이용권 선택 마감",
+      "kind": "closed",
+      "statusLabel": "마감"
+    },
+    {
+      "date": "2026-12-01",
+      "name": "대신증권",
+      "what": "현금 1만 원 지급",
+      "kind": "done",
+      "statusLabel": "지급 완료"
+    },
+    {
+      "date": "2026-12-14",
+      "name": "라라스윗",
+      "what": "회원 자동 지급 완료",
+      "kind": "done",
+      "statusLabel": "지급 완료"
+    },
+    {
+      "date": "2026-12-31",
+      "name": "삼성증권",
+      "what": "지원금 3만 원 지급 예정",
+      "kind": "pending",
+      "statusLabel": "지급 예정"
+    },
+    {
+      "date": "2027-01-10",
+      "name": "라라스윗",
+      "what": "미지급자 채팅 신청 마감",
+      "kind": "open",
+      "statusLabel": "예정된 기한"
+    },
+    {
+      "date": "2027-04-23",
+      "name": "하이타이",
+      "what": "쿠폰 신청 마감",
+      "kind": "open",
+      "statusLabel": "예정된 기한"
+    },
+    {
+      "date": "2027-09-28",
+      "name": "신한은행",
+      "what": "금융안심보험 보장 종료",
+      "kind": "open",
+      "statusLabel": "예정된 기한"
+    },
+    {
+      "date": "2027-11-08",
+      "name": "신한은행",
+      "what": "수수료 우대 종료",
+      "kind": "open",
+      "statusLabel": "예정된 기한"
+    },
+    {
+      "date": "2027-12-31",
+      "name": "한국전력·OK저축은행",
+      "what": "지키미케어십 등록 마감",
+      "kind": "open",
+      "statusLabel": "예정된 기한"
+    }
+  ],
+  "claimsIntro": "링크는 2026년 12월 28일에 열리는지 확인했어요. 대상인지는 각 회사가 보낸 유출 통지로 확인하세요. 빨간 <b>신청하기</b>·<b>등록하기</b> 버튼은 직접 신청하거나 등록하는 공식 페이지로 가요.",
+  "claimsWarn": "보상을 준다며 문자로 온 링크는 누르지 마세요. 회사들은 보상 안내 문자에 링크를 넣거나 결제를 요구하지 않는다고 밝혔어요. 아래 공식 페이지나 공식 앱에서 직접 신청하세요.",
+  "claimsFoot": "롯데온, NHN페이코, 풀무원, 인터넷우체국은 12월 28일 기준으로 금액이 정해진 보상안이 확인되지 않았어요. 롯데온은 공동소송 참여자를 모집 중이고, 예가람저축은행은 금리 혜택을 검토하고 있어요.",
+  "official": [
+    {
+      "site": "한국정보통신진흥협회",
+      "title": "엠세이퍼 명의도용방지서비스",
+      "desc": "내 명의로 휴대전화가 가입됐는지 조회하고, 신규 가입을 막을 수 있어요.",
+      "href": "https://www.msafer.or.kr/",
+      "urlLabel": "www.msafer.or.kr/"
+    },
+    {
+      "site": "한국인터넷진흥원",
+      "title": "개인정보침해 신고센터",
+      "desc": "개인정보 침해 신고와 상담. 전화는 국번 없이 118.",
+      "href": "https://privacy.kisa.or.kr/",
+      "urlLabel": "privacy.kisa.or.kr/"
+    },
+    {
+      "site": "금융감독원",
+      "title": "개인정보노출자 사고예방시스템",
+      "desc": "주민등록번호 등이 노출됐을 때 등록하면 신규 계좌 개설·카드 발급 때 본인 확인을 강화해요.",
+      "href": "https://pd.fss.or.kr/",
+      "urlLabel": "pd.fss.or.kr/"
+    },
+    {
+      "site": "개인정보 분쟁조정위원회",
+      "title": "개인정보 분쟁조정위원회",
+      "desc": "개인정보 침해 분쟁조정 신청. 전화 1833-6972.",
+      "href": "https://kopico.go.kr/main/main.do",
+      "urlLabel": "kopico.go.kr/main/main.do"
+    },
+    {
+      "site": "개인정보보호위원회",
+      "title": "개인정보 포털",
+      "desc": "개인정보 열람 요구, 유출 신고, 분쟁조정 안내를 한곳에서 볼 수 있어요.",
+      "href": "https://www.privacy.go.kr/",
+      "urlLabel": "www.privacy.go.kr/"
+    },
+    {
+      "site": "NICE평가정보",
+      "title": "나이스지키미",
+      "desc": "한국전력·OK저축은행 지키미케어십 이용권을 등록하는 곳이에요.",
+      "href": "https://www.credit.co.kr/",
+      "urlLabel": "www.credit.co.kr/"
+    }
+  ],
+  "sourcesIntro": [
+    "기간은 2026년 6월 28일부터 12월 29일까지이고, 공개일을 기준으로 넣었어요. 월별 건수는 2026년 12월 28일 기준 PAGES News의 월별 사고 기록을 따랐고, 이 집계에 12월 29일에 추가한 KT클라우드·카카오클라우드를 따로 더하지는 않았어요. 사고별 내용은 표의 출처 기사와 회사 공지로 확인했어요. 보상 목록은 털리미 보상 모아보기와 각 회사 공지·보도를 함께 봤어요.",
+    "메일로 받으신 렛서의 12월 18일 개인정보 유출(의심) 안내는 공개 보도를 찾지 못해 표에 넣지 않았어요. 네이버클라우드의 12월 25일 긴급 보안 조치는 연합뉴스 보도로 확인했어요."
+  ],
+  "sources": [
+    {
+      "href": "https://v.daum.net/v/20261229150129755",
+      "title": "정부, 클라우드 기업 보안책임자 긴급 간담회",
+      "meta": "뉴시스 · 2026-12-29"
+    },
+    {
+      "href": "https://www.edaily.co.kr/News/Read?newsId=03998326645683112",
+      "title": "카카오클라우드 관리자 계정 탈취와 후속조치",
+      "meta": "이데일리 · 2026-12-28"
+    },
+    {
+      "href": "https://www.etnews.com/20261223000374",
+      "title": "KT클라우드 비즈오피스 개인정보 유출",
+      "meta": "전자신문 · 2026-12-23"
+    },
+    {
+      "href": "https://www.dailysecu.com/news/articleView.html?idxno=210527",
+      "title": "지키다, 고객 개인정보 유출",
+      "meta": "데일리시큐 · 2026-12-27"
+    },
+    {
+      "href": "https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794483",
+      "title": "정보보호·개인정보보호 종합대책 발표",
+      "meta": "정책브리핑 · 2026-12-18"
+    },
+    {
+      "href": "https://www.kmib.co.kr/article/20261215501408",
+      "title": "올해 해킹 유출 제재 과징금 5,489억",
+      "meta": "국민일보 · 2026-12-15"
+    },
+    {
+      "href": "https://www.yna.co.kr/view/AKR20261227029200017",
+      "title": "네이버클라우드 해킹, 공공 200여 곳 영향",
+      "meta": "연합뉴스 · 2026-12-27"
+    },
+    {
+      "href": "https://www.fnnews.com/news/202612252144172336",
+      "title": "금융권 개인정보 유출 보상책 현황",
+      "meta": "파이낸셜뉴스 · 2026-12-28"
+    },
+    {
+      "href": "https://realecononews.com/View.aspx?No=4375318",
+      "title": "롯데온 보상안 현황",
+      "meta": "주택경제신문 · 2026-12-27"
+    },
+    {
+      "href": "https://teollimi.com/rewards",
+      "title": "개인정보 유출 보상 모아보기",
+      "meta": "털리미 · 2026-12-28"
+    },
+    {
+      "href": "https://news.pages.kr/hacking/month/2026-12",
+      "title": "월별 보안사고 기록",
+      "meta": "PAGES News · 2026-12"
+    }
+  ],
+  "footer": "2026년 12월 28일 기준 공개 자료로 정리했고, 2026년 12월 29일 클라우드 침해사고와 정부 대응 내용을 추가했어요. 규모와 보상 내용은 이후 조사 결과에 따라 바뀔 수 있어요.",
+  "todoMsafer": "https://www.msafer.or.kr/",
+  "todoFss": "https://pd.fss.or.kr/"
+}
