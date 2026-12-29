@@ -300,10 +300,10 @@
 
   function rankWeekIncidents(rows) {
     return rows.slice().sort((a, b) => {
+      if (a.date !== b.date) return b.date.localeCompare(a.date);
       const as = a.size == null ? -1 : a.size;
       const bs = b.size == null ? -1 : b.size;
       if (bs !== as) return bs - as;
-      if (a.date !== b.date) return b.date.localeCompare(a.date);
       return a.org.localeCompare(b.org, "ko");
     });
   }
@@ -358,7 +358,7 @@
         <div class="week-count"><span class="n">${rows.length}<small>건</small></span><span class="l">지난 일주일 주요 사고</span></div>
         <div class="week-copy">
           <p class="week-range">${esc(range)}</p>
-          <p>공개일 기준으로 모았습니다. 한국시간 오늘을 포함한 최근 7일이며, 규모가 큰 사고를 먼저 보여 줍니다.</p>
+          <p>공개일 기준으로 모았습니다. 한국시간 오늘을 포함한 최근 7일이며, 최근에 공개된 사고를 먼저 보여 줍니다.</p>
         </div>
       </div>
       <div class="week-cards">${featured.map((x) => weekCard(x, true, start, end)).join("")}</div>
