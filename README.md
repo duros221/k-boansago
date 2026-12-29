@@ -2,7 +2,7 @@
 
 국내 보안사고와 보상 프로그램을 정리한 공개 페이지입니다.
 
-- 사이트: https://k-boansago.ovione.io
+- 사이트: https://k-boansago.ovione.co.kr
 - 호스팅: GitHub Pages (브랜치 `main`, 폴더 `/`)
 - 빌드 없음. `index.html`이 사이트 루트입니다.
 
@@ -16,7 +16,7 @@
 - `data/compensation.json` — 보상 프로그램
 - `data/site.json` — 마지막 업데이트(KST), 고정 외부 집계, 타임라인, 출처
 - `data/config.js` — GoatCounter 사이트 코드
-- `CNAME` — `k-boansago.ovione.io`
+- `CNAME` — `k-boansago.ovione.co.kr`
 - `.nojekyll` — GitHub Pages가 Jekyll 처리를 하지 않게 합니다
 
 소개 문단의 사고 수, 규모·유형 차트, 기간·유형 필터, 표의 전체 건수는 `data/incidents.json`에서 계산합니다. 월별 403/209건, 개인정보위 1,508건 같은 외부 집계는 `data/site.json`에 고정되어 있으며 사고를 추가해도 자동으로 늘지 않습니다.
@@ -48,4 +48,4 @@ python3 -m http.server 8080
 
 ## GitHub Pages
 
-저장소 Settings → Pages에서 Source를 **Deploy from a branch**, Branch `main`, folder `/ (root)` 로 두고 Custom domain에 `k-boansago.ovione.io`를 넣으면 됩니다. DNS는 해당 호스트를 GitHub Pages로 연결해야 합니다.
+저장소 Settings → Pages에서 Source를 **Deploy from a branch**, Branch `main`, folder `/ (root)` 로 두고 Custom domain에 `k-boansago.ovione.co.kr`를 넣으면 됩니다. DNS는 해당 호스트를 GitHub Pages로 연결해야 합니다.

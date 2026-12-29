@@ -194,7 +194,7 @@
     const period = `${formatDotDate(start, true)} ~ ${formatDotDate(end, !sameYear)}`;
     const updated = formatKstStamp(SITE.lastUpdated);
     document.getElementById("mast-meta").textContent =
-      `대상 기간 ${period} · 작성 기준 ${updated.replace(/ \d{2}:\d{2} KST$/, "")} · 마지막 업데이트 ${updated}`;
+      `대상 기간 ${period} · 마지막 업데이트 ${updated}`;
     document.getElementById("deck").textContent = fillTemplate(SITE.intro, vars());
     const desc = `${formatKoreanDate(start)}부터 ${formatKoreanDate(end)}까지 공개된 국내 주요 보안사고의 규모, 원인, 후속조치, 보상 프로그램과 신청 링크를 정리한 보고서`;
     const meta = document.querySelector('meta[name="description"]');

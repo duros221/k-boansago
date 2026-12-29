@@ -73,12 +73,23 @@ def main() -> int:
     config_text = (ROOT / "data" / "config.js").read_text(encoding="utf-8")
     cname = (ROOT / "CNAME").read_text(encoding="utf-8").strip()
 
-    if cname != "k-boansago.ovione.io":
+    expected_host = "k-boansago.ovione.co.kr"
+    expected_url = "https://k-boansago.ovione.co.kr/"
+    if cname != expected_host:
         fail(errors, f"CNAME 값이 올바르지 않습니다: {cname!r}")
     if not (ROOT / ".nojekyll").exists():
         fail(errors, ".nojekyll 파일이 없습니다")
-    if not (ROOT / "index.html").exists():
+    index_path = ROOT / "index.html"
+    if not index_path.exists():
         fail(errors, "index.html 이 없습니다")
+    else:
+        index_html = index_path.read_text(encoding="utf-8")
+        if f'rel="canonical" href="{expected_url}"' not in index_html:
+            fail(errors, "index.html canonical 이 https://k-boansago.ovione.co.kr/ 가 아닙니다")
+        if f'property="og:url" content="{expected_url}"' not in index_html:
+            fail(errors, "index.html og:url 이 https://k-boansago.ovione.co.kr/ 가 아닙니다")
+        if "ovione.io" in index_html:
+            fail(errors, "index.html 에 이전 도메인 ovione.io 가 남아 있습니다")
 
     m = re.search(r'goatcounterCode:\s*"([^"]*)"', config_text)
     if not m:
@@ -99,6 +110,8 @@ def main() -> int:
             if "+09:00" not in site["lastUpdated"] and not site["lastUpdated"].endswith("+09:00"):
                 if "+09:00" not in site["lastUpdated"]:
                     fail(errors, "site.json: lastUpdated 는 KST(+09:00)로 적어 주세요")
+        if site.get("canonical") != "https://k-boansago.ovione.co.kr/":
+            fail(errors, "site.json canonical 이 https://k-boansago.ovione.co.kr/ 가 아닙니다")
         check_date(errors, site.get("periodStart"), "site.json periodStart")
         for key in ("kpis", "monthlyTrend", "privacyReports", "timeline"):
             if key not in site:
