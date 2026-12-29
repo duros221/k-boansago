@@ -742,6 +742,38 @@
     });
   }
 
+  function isReloadNavigation() {
+    if (window.__BOAN_RELOAD__) return true;
+    const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (nav) return nav.type === "reload";
+    return Boolean(performance.navigation && performance.navigation.type === 1);
+  }
+
+  function withInstantScroll(fn) {
+    const html = document.documentElement;
+    const prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    fn();
+    html.style.scrollBehavior = prev;
+  }
+
+  function settleInitialScroll() {
+    if (isReloadNavigation()) {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      withInstantScroll(() => window.scrollTo(0, 0));
+      return;
+    }
+    const hash = location.hash;
+    if (!hash || hash === "#") return;
+    let id = hash.slice(1);
+    try {
+      id = decodeURIComponent(id);
+    } catch (e) {}
+    const el = document.getElementById(id);
+    if (!el) return;
+    withInstantScroll(() => el.scrollIntoView({ block: "start" }));
+  }
+
   function renderAll() {
     renderHeader();
     renderKpis();
@@ -771,6 +803,11 @@
     window.__BOAN__ = { site: SITE, incidents: INC, compensation: PROGRAMS, state, renderAll, renderTable, renderWeek, todayKst, weekWindow, weekIncidents };
     bindUi();
     renderAll();
+    settleInitialScroll();
+    requestAnimationFrame(() => {
+      settleInitialScroll();
+      requestAnimationFrame(settleInitialScroll);
+    });
     window.BoanAnalytics.bindClicks(document);
     window.BoanAnalytics.loadCounter();
     document.querySelectorAll("#supply-callouts a, #todo a").forEach((a) => {
