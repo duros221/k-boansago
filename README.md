@@ -3,7 +3,7 @@
 국내 보안사고와 보상 프로그램을 정리한 공개 페이지입니다.
 
 - 사이트: https://k-boansago.ovione.co.kr
-- 호스팅: GitHub Pages (브랜치 `main`, 폴더 `/`)
+- 호스팅: GitHub Pages (브랜치 `gh-pages`, 폴더 `/`)
 - 빌드 없음. `index.html`이 사이트 루트입니다.
 
 ## 구성
@@ -19,9 +19,9 @@
 - `CNAME` — `k-boansago.ovione.co.kr`
 - `.nojekyll` — GitHub Pages가 Jekyll 처리를 하지 않게 합니다
 
-소개 문단의 사고 수, 규모·유형 차트, 기간·유형 필터, 표의 전체 건수는 `data/incidents.json`에서 계산합니다. 월별 403/209건, 개인정보위 1,508건 같은 외부 집계는 `data/site.json`에 고정되어 있으며 사고를 추가해도 자동으로 늘지 않습니다.
+소개 문단의 사고 수, 규모·유형 차트, 기간·유형 필터, 표의 전체 건수, **지난 일주일간 발생한 보안사고** 섹션은 `data/incidents.json`에서 계산합니다. 월별 403/209건, 개인정보위 1,508건 같은 외부 집계는 `data/site.json`에 고정되어 있으며 사고를 추가해도 자동으로 늘지 않습니다.
 
-날짜는 `YYYY-MM-DD`입니다. 2027년 이후 사고도 정렬, 타임라인, 기간 필터에 그대로 들어갑니다.
+날짜는 `YYYY-MM-DD`입니다. 2027년 이후 사고도 정렬, 타임라인, 기간 필터, 지난 일주일 하이라이트에 그대로 들어갑니다. 지난 일주일 섹션은 한국시간 오늘을 포함한 최근 7일의 공개일을 기준으로 하며, 연말·연초에도 날짜만 보고 계산합니다.
 
 ## 업데이트 방법
 
@@ -48,4 +48,4 @@ python3 -m http.server 8080
 
 ## GitHub Pages
 
-저장소 Settings → Pages에서 Source를 **Deploy from a branch**, Branch `main`, folder `/ (root)` 로 두고 Custom domain에 `k-boansago.ovione.co.kr`를 넣으면 됩니다. DNS는 해당 호스트를 GitHub Pages로 연결해야 합니다.
+저장소 Settings → Pages에서 Source를 **Deploy from a branch**, Branch `gh-pages`, folder `/ (root)` 로 두고 Custom domain에 `k-boansago.ovione.co.kr`를 넣으면 됩니다. DNS는 해당 호스트를 GitHub Pages로 연결해야 합니다.

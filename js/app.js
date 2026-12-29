@@ -65,6 +65,26 @@
     return `${p.year}-${p.month}-${p.day}`;
   }
 
+  function addDaysIso(iso, days) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + days));
+    const yy = dt.getUTCFullYear();
+    const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
+    const dd = String(dt.getUTCDate()).padStart(2, "0");
+    return `${yy}-${mm}-${dd}`;
+  }
+
+  function weekWindow(today) {
+    return { start: addDaysIso(today, -6), end: today };
+  }
+
+  function weekRangeLabel(start, end) {
+    if (start.slice(0, 4) === end.slice(0, 4)) {
+      return `${formatKoreanDate(start)} ~ ${Number(end.slice(5, 7))}월 ${Number(end.slice(8, 10))}일`;
+    }
+    return `${formatKoreanDate(start)} ~ ${formatKoreanDate(end)}`;
+  }
+
   function formatKstStamp(iso) {
     const d = new Date(iso);
     const p = kstParts(d);
@@ -269,6 +289,80 @@
   function shortScaleText(x) {
     if (x.chartScale) return x.chartScale;
     return x.scale;
+  }
+
+  const WEEK_FEATURED = 4;
+
+  function weekIncidents(today) {
+    const { start, end } = weekWindow(today);
+    return INC.filter((x) => x.date >= start && x.date <= end);
+  }
+
+  function rankWeekIncidents(rows) {
+    return rows.slice().sort((a, b) => {
+      const as = a.size == null ? -1 : a.size;
+      const bs = b.size == null ? -1 : b.size;
+      if (bs !== as) return bs - as;
+      if (a.date !== b.date) return b.date.localeCompare(a.date);
+      return a.org.localeCompare(b.org, "ko");
+    });
+  }
+
+  function weekCardDate(iso, start, end) {
+    if (start.slice(0, 4) !== end.slice(0, 4) || multiYearIncidents()) return iso.replace(/-/g, "/");
+    return iso.slice(5).replace("-", "/");
+  }
+
+  function weekCard(x, featured, start, end) {
+    const kindClass =
+      x.compKind === "발표" ? "open" : x.compKind === "조건부·검토" ? "auto" : "closed";
+    return `<article class="wcard${featured ? " featured" : ""}">
+      <header>
+        <time datetime="${esc(x.date)}">${esc(weekCardDate(x.date, start, end))}</time>
+        <span class="tag ${tagClass(x.type)}">${esc(x.type)}</span>
+      </header>
+      <h3>${esc(x.org)}</h3>
+      <p class="wscale">${esc(x.scale)}</p>
+      <dl>
+        <dt>원인</dt><dd>${esc(x.cause)}</dd>
+        <dt>후속조치</dt><dd>${esc(x.follow)}</dd>
+        <dt>보상</dt><dd><span class="badge ${kindClass}">${esc(x.compKind)}</span> ${esc(x.comp)}</dd>
+      </dl>
+      <p class="wsrc">${srcLink(x)}</p>
+    </article>`;
+  }
+
+  function renderWeek() {
+    const today = todayKst();
+    const { start, end } = weekWindow(today);
+    const range = weekRangeLabel(start, end);
+    const rows = rankWeekIncidents(weekIncidents(today));
+    const panel = document.getElementById("week-panel");
+    if (!rows.length) {
+      panel.innerHTML = `<div class="week-hero empty">
+        <div class="week-count"><span class="n">0<small>건</small></span><span class="l">지난 일주일 주요 사고</span></div>
+        <div class="week-copy">
+          <p class="week-range">${esc(range)}</p>
+          <p>이 기간에 공개된 주요 사고가 없어요. 날짜는 사고 공개일 기준이며, 한국시간 오늘을 포함한 최근 7일입니다.</p>
+        </div>
+      </div>`;
+      return;
+    }
+    const featured = rows.slice(0, WEEK_FEATURED);
+    const rest = rows.slice(WEEK_FEATURED);
+    const restBlock = rest.length
+      ? `<div class="week-rest" id="week-rest" hidden>${rest.map((x) => weekCard(x, false, start, end)).join("")}</div>
+         <button type="button" class="week-more" id="week-more" aria-expanded="false" aria-controls="week-rest">나머지 ${rest.length}건 보기</button>`
+      : "";
+    panel.innerHTML = `<div class="week-hero">
+        <div class="week-count"><span class="n">${rows.length}<small>건</small></span><span class="l">지난 일주일 주요 사고</span></div>
+        <div class="week-copy">
+          <p class="week-range">${esc(range)}</p>
+          <p>공개일 기준으로 모았습니다. 한국시간 오늘을 포함한 최근 7일이며, 규모가 큰 사고를 먼저 보여 줍니다.</p>
+        </div>
+      </div>
+      <div class="week-cards">${featured.map((x) => weekCard(x, true, start, end)).join("")}</div>
+      ${restBlock}`;
   }
 
   function renderScale() {
@@ -624,6 +718,28 @@
     const ev = window.BoanAnalytics.eventName(["보상신청", "헤더"]);
     cta.setAttribute("data-gc-event", ev);
     cta.setAttribute("data-gc-title", ev);
+    document.getElementById("week-panel").addEventListener("click", (e) => {
+      const btn = e.target.closest("#week-more");
+      if (!btn) return;
+      const rest = document.getElementById("week-rest");
+      if (!rest) return;
+      const open = rest.hidden;
+      rest.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "접기" : `나머지 ${rest.querySelectorAll(".wcard").length}건 보기`;
+    });
+    window.addEventListener("beforeprint", () => {
+      const rest = document.getElementById("week-rest");
+      const btn = document.getElementById("week-more");
+      if (rest) rest.hidden = false;
+      if (btn) btn.hidden = true;
+    });
+    window.addEventListener("afterprint", () => {
+      const rest = document.getElementById("week-rest");
+      const btn = document.getElementById("week-more");
+      if (rest && btn && btn.getAttribute("aria-expanded") !== "true") rest.hidden = true;
+      if (btn) btn.hidden = false;
+    });
   }
 
   function renderAll() {
@@ -631,6 +747,7 @@
     renderKpis();
     renderMonthly();
     renderPrivacy();
+    renderWeek();
     renderScale();
     renderTypes();
     renderSupply();
@@ -651,7 +768,7 @@
     SITE = site;
     INC = incidents;
     PROGRAMS = compensation;
-    window.__BOAN__ = { site: SITE, incidents: INC, compensation: PROGRAMS, state, renderAll, renderTable, todayKst };
+    window.__BOAN__ = { site: SITE, incidents: INC, compensation: PROGRAMS, state, renderAll, renderTable, renderWeek, todayKst, weekWindow, weekIncidents };
     bindUi();
     renderAll();
     window.BoanAnalytics.bindClicks(document);
