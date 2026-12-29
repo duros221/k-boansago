@@ -13,6 +13,27 @@
 <meta name="description" content="2026년 6월 28일부터 12월 29일까지 공개된 국내 주요 보안사고의 규모, 원인, 후속조치, 보상 프로그램과 신청 링크를 정리한 보고서">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css">
+<script>
+(function () {
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    var reload = nav ? nav.type === "reload" : performance.navigation && performance.navigation.type === 1;
+    if (!reload) return;
+    window.__BOAN_RELOAD__ = true;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var toTop = function () {
+      var html = document.documentElement;
+      var prev = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      html.style.scrollBehavior = prev;
+    };
+    toTop();
+    document.addEventListener("DOMContentLoaded", toTop);
+    window.addEventListener("load", toTop);
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <header class="mast"><div class="wrap"><div class="brand">보안사고 알리미 <span>·</span> 국내 사이버 사고</div><div class="mast-right"><div class="meta" id="mast-meta">대상 기간 2026.06.28 ~ 12.29 · 마지막 업데이트 2026년 12월 29일 15:15 KST</div><a class="btn primary mast-cta" id="mast-cta" href="#claims">보상 신청<span class="cta-inv" aria-hidden="true">보상 신청</span></a></div></div></header>
