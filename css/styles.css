@@ -6,8 +6,10 @@ a{color:var(--navy)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .mast{background:#fff;border-bottom:3px solid var(--ink)}
 .mast .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:12px;gap:12px;flex-wrap:wrap}
-.brand{font-weight:800;letter-spacing:-.02em;font-size:15px}
-.brand span{color:var(--red)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;font-size:15px;color:var(--ink)}
+.brand img{width:32px;height:32px;display:block;flex:none}
+.brand-name{font-weight:800;color:var(--ink)}
+.brand-name span{color:var(--red);font-weight:800}
 .mast .meta{color:var(--muted);font-size:13px}
 .mast-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .mast-cta{padding:9px 18px;font-size:14.5px;border-radius:999px;box-shadow:0 3px 10px rgba(200,16,46,.28);letter-spacing:-.01em;white-space:nowrap}
