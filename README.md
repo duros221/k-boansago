@@ -48,4 +48,8 @@ python3 -m http.server 8080
 
 ## GitHub Pages
 
-저장소 Settings → Pages에서 Source를 **Deploy from a branch**, Branch `main`, folder `/ (root)` 로 두고 Custom domain에 `k-boansago.ovione.co.kr`를 넣으면 됩니다. DNS는 해당 호스트를 GitHub Pages로 연결해야 합니다.
+실제 사이트는 브랜치 `gh-pages` 에서 배포됩니다. 이 `main` 브랜치에는 자동 업데이트 워크플로와 파이프라인 코드가 있습니다.
+
+## 자동 업데이트 (Gemini 무료)
+
+매일 10:00·18:00 KST 근처와 수동 실행으로 국내 보안사고 기사를 모읍니다. 기본은 미리보기이며, 설정은 [docs/GEMINI_FREE_SETUP.md](docs/GEMINI_FREE_SETUP.md) 를 보세요.
