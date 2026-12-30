@@ -1,0 +1,60 @@
+name: 보안사고 자동 업데이트
+
+on:
+  schedule:
+    # 10:00 KST = 01:00 UTC, 18:00 KST = 09:00 UTC
+    - cron: "0 1 * * *"
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: incident-auto-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: 파이프라인 코드 체크아웃 (main)
+        uses: actions/checkout@v4
+        with:
+          path: pipeline-src
+
+      - name: 사이트 데이터 체크아웃 (gh-pages)
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+          fetch-depth: 0
+
+      - name: 단위 테스트
+        working-directory: pipeline-src
+        run: python3 -m unittest discover -s tests -v
+
+      - name: 사고 수집·제안
+        working-directory: pipeline-src
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 -m pipeline.run \
+            --site-dir "$GITHUB_WORKSPACE/site" \
+            --out-dir "$GITHUB_WORKSPACE/artifacts" \
+            --publish
+
+      - name: 제안 아티팩트 업로드
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: incident-update-proposal
+          path: artifacts
+          if-no-files-found: ignore
+          retention-days: 30
